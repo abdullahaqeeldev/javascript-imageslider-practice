@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  
+ 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+     display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 20px;
+      background-color: rgb(95, 95, 95);
+    }
+
+    main {
+      width: 70%;
+      height: 700px;
+      margin-top: 50px;
+      box-shadow: 0 0 3px gray;
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+      width: 100%;
+     
+    }
+
+    .slides img {
+      width: 100%;
+      height: 700px;
+      object-fit: cover;
+    }
+
+    button.next,
+    button.back {
+      height: 50px;
+      width: 50px;
+      margin-top: 100px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    h1{
+        position: absolute;
+        top: 0;
+        font-size: 40px;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        color: white;
+    }
+  </style>
+</head>
+
+<body>
+    <h1>responsive image slider</h1>
+  <button class="back">‹</button>
+  <main>
+    <div class="slides">
+      <img src="eaters-collective-12eHC6FxPyg-unsplash.jpg" class="img" alt="" />
+      <img src="dan-gold-4_jhDO54BYg-unsplash.jpg" class="img" alt="" />
+      <img src="food1.jpg" class="img" alt="" />
+      <img src="lily-banse--YHSwy6uqvk-unsplash.jpg" class="img" alt="" />
+    </div>
+  </main>
+  <button class="next">›</button>
+
+    
+</body>
+
+
+
+
+
+
+<script>
+    let slide = document.querySelector(".slides")
+const images = slide.querySelectorAll("img");
+let next = document.querySelector(".next")
+let back = document.querySelector(".back")
+let counter = 0
+
+next.addEventListener(`click`, function () {
+    if (counter < images.length - 1) {
+        counter++
+        slide.style.transform = `translateX(-${counter * 100}%)`;
+    } else {
+        counter = 0
+        slide.style.transform = `translateX(0%)`;
+    }
+})
+back.addEventListener(`click`, function () {
+    if (counter > 0) {
+        counter--
+        slide.style.transform = `translateX(-${counter * 100}%)`;
+    } else {
+        counter = images.length - 1
+        slide.style.transform = `translateX(-${counter * 100}%)`
+    }
+})
+
+</script>
+
+</html>
